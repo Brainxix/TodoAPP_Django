@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}
+Delete Task
+{% endblock %}
+
+
+{% block content %}
+
+<section class="delete-container">
+
+    <div class="delete-card">
+
+        <div class="delete-icon">
+            ⚠️
+        </div>
+
+        <h2>Delete Task</h2>
+
+        <p>
+            Are you sure you want to delete:
+            <strong>{{ task.title }}</strong>?
+        </p>
+
+        <p class="warning-text">
+            This action cannot be undone.
+        </p>
+
+
+        <form method="POST" class="delete-form">
+
+            {% csrf_token %}
+
+
+            <button type="submit" class="delete-btn">
+                Yes, Delete
+            </button>
+
+
+            <a href="{% url 'home' %}" class="cancel-btn">
+                Cancel
+            </a>
+
+
+        </form>
+
+
+    </div>
+
+</section>
+
+{% endblock %}

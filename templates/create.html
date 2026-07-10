@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+Create Task
+{% endblock %}
+
+
+{% block content %}
+
+<section class="form-container">
+
+
+    <div class="form-card">
+
+
+        <div class="form-header">
+
+            <h1>Create Task</h1>
+
+            <p>
+                Add a new task to your productivity list.
+            </p>
+
+        </div>
+
+
+
+        <form method="POST" class="task-form">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+
+            <div class="form-actions">
+
+
+                <button type="submit" class="save-btn">
+                    Create Task
+                </button>
+
+
+
+                <a href="{% url 'home' %}" class="cancel-btn">
+                    Back to Home
+                </a>
+
+
+            </div>
+
+
+        </form>
+
+
+    </div>
+
+
+</section>
+
+{% endblock %}

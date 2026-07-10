@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+Home
+{% endblock %}
+
+
+
+{% block content %}
+
+
+<section class="dashboard-header">
+
+    <div>
+        <h1>My Tasks</h1>
+
+        <p>
+            Manage your daily tasks and stay productive.
+        </p>
+    </div>
+
+
+    <a href="{% url 'create' %}" class="btn">
+        + Create New Task
+    </a>
+
+</section>
+
+
+
+
+<section class="task-container">
+
+
+{% if tasks %}
+
+
+    {% for task in tasks %}
+
+
+    <article class="task-card">
+
+
+        <div class="task-content">
+
+
+            <h3>
+                {{ task.title }}
+            </h3>
+
+
+            <p>
+                {{ task.description }}
+            </p>
+
+
+
+            {% if task.completed %}
+
+                <span class="status completed">
+                    ✓ Completed
+                </span>
+
+            {% else %}
+
+                <span class="status pending">
+                    ● Pending
+                </span>
+
+            {% endif %}
+
+
+        </div>
+
+
+
+        <div class="actions">
+
+
+            <a href="{% url 'edit' task.id %}" class="edit-btn">
+                Edit
+            </a>
+
+
+
+            <a href="{% url 'delete' task.id %}" class="delete-btn">
+                Delete
+            </a>
+
+
+        </div>
+
+
+
+    </article>
+
+
+    {% endfor %}
+
+
+
+{% else %}
+
+
+    <div class="empty-state">
+
+        <h3>
+            No Tasks Yet
+        </h3>
+        
+        <p>
+            Start by creating your first task.
+        </p>
+
+
+        <a href="{% url 'create' %}" class="btn">
+            Create Task
+        </a>
+
+
+    </div>
+
+
+
+{% endif %}
+
+
+
+</section>
+
+
+{% endblock %}
