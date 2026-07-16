@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+
+{% block title %}
+Profile
+{% endblock %}
+
+{% block content %}
+
+<div class="profile-container">
+
+    <div class="profile-card">
+
+        <!-- ================= HEADER ================= -->
+        <div class="profile-header">
+
+            {% if profile.image %}
+                <img src="{{ profile.image.url }}"
+                    alt="Profile Picture"
+                    class="profile-image">
+            {% else %}
+                <div class="profile-avatar">
+                    {{ user.username|first|upper }}
+                </div>
+            {% endif %}
+
+            <h1 class="profile-name">
+                {{ user.username }}
+            </h1>
+
+            <p class="profile-email">
+                {{ user.email|default:"No email added" }}
+            </p>
+
+            <!-- Profile Completion -->
+            <div class="profile-completion">
+
+                <div class="progress-bar">
+
+                    <div class="progress-fill"
+                         style="width: {{ profile_completion }}%;">
+                    </div>
+
+                </div class='profile-completion'>
+
+                <p>{{ profile_completion }}% Profile Complete</p>
+
+            </div>
+
+        </div>
+
+        <!-- ================= BODY ================= -->
+        <div class="profile-body">
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="messages {{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <!-- ================= ABOUT ================= -->
+
+            <div class="profile-section">
+
+                <h3><i class="fa-solid fa-user"></i> About Me</h3>
+
+                {% if profile.bio %}
+
+                    <div class="profile-bio">
+                        {{ profile.bio }}
+                    </div>
+
+                {% else %}
+
+                    <div class="empty-bio">
+
+                        <p>You haven't written a bio yet.</p>
+
+                        <a href="{% url 'edit_profile_view' %}" class="profile-btn">
+                            Add Bio
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+            <!-- ================= TASK STATS ================= -->
+
+            <div class="profile-section">
+
+                <h3><i class="fa-solid fa-chart-column"></i> Task Statistics</h3>
+
+
+                <div class="profile-grid">
+
+                    <div class="info-card">
+                        <div class="info-title">Total Tasks</div>
+                        <div class="info-value">{{ total_tasks }}</div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-title">Completed</div>
+                        <div class="info-value">{{ completed_tasks }}</div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-title">Pending</div>
+                        <div class="info-value">{{ pending_tasks }}</div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-title">Completion</div>
+                        <div class="info-value">{{ completion_rate }}%</div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ================= ACCOUNT INFO ================= -->
+
+            <div class="profile-section">
+
+                <h3><i class="fa-solid fa-circle-info"></i> Account Information</h3>
+
+                <div class="profile-grid">
+
+                    <div class="info-card">
+                        <div class="info-title">Username</div>
+                        <div class="info-value">{{ user.username }}</div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-title">Email</div>
+                        <div class="info-value">
+                            {{ user.email|default:"No email added" }}
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-title">Date Joined</div>
+                        <div class="info-value">
+                            {{ user.date_joined|date:"F d, Y" }}
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-title">Member For</div>
+                        <div class="info-value">
+                            {{ user.date_joined|timesince }}
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-title">Last Login</div>
+                        <div class="info-value">
+                            {{ user.last_login|date:"F d, Y - H:i" }}
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-title">Status</div>
+                        <div class="info-value">
+                            🟢 Active
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ================= RECENT TASKS ================= -->
+
+            <div class="profile-section">
+
+                <h3><i class="fa-solid fa-list-check"></i> Recent Tasks</h3>
+
+                {% if recent_tasks %}
+
+                    <div class="recent-tasks">
+
+                        {% for task in recent_tasks %}
+
+                            <div class="recent-task">
+
+                                <span>{{ task.title }}</span>
+
+                                {% if task.completed %}
+                                    <span class="completed-badge">Completed</span>
+                                {% else %}
+                                    <span class="pending-badge">Pending</span>
+                                {% endif %}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <p>No recent tasks yet.</p>
+
+                {% endif %}
+
+            </div>
+
+            <!-- ================= QUICK ACTIONS ================= -->
+
+            <div class="profile-actions">
+
+                <a href="{% url 'home' %}" class="profile-btn">
+                    ➕ New Task
+                </a>
+
+                <a href="{% url 'edit_profile_view' %}" class="profile-btn">
+                    ✏ Edit Profile
+                </a>
+
+                <a href="{% url 'home' %}" class="profile-btn">
+                    🏠 Home
+                </a>
+
+                <a href="{% url 'logout_view' %}" class="profile-btn logout-btn">
+                    🚪 Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

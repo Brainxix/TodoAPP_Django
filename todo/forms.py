@@ -1,6 +1,22 @@
 from django import forms
-from .models import Tasks
+from .models import Tasks,Profile
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.forms import AuthenticationForm
 
+class LoginForm(AuthenticationForm):
+    username = forms.CharField(
+        widget=forms.TextInput(attrs={
+            "class": "auth-input",
+            "placeholder": "Enter your username",
+        })
+    )
+
+    password = forms.CharField(
+        widget=forms.PasswordInput(attrs={
+            "class": "auth-input",
+            "placeholder": "Enter your password",
+        })
+    )
 class TaskForm(forms.ModelForm):
     class Meta:
         model = Tasks
@@ -10,6 +26,30 @@ class TaskForm(forms.ModelForm):
             'description': forms.Textarea(attrs={'class': 'form-control'}),
             'completed': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
         }
+        
+class RegisterForm(UserCreationForm):
+    class Meta(UserCreationForm.Meta):
+        fields= UserCreationForm.Meta.fields + ('email',)
+
+class ProfileForm(forms.ModelForm):
+    class Meta:
+        model = Profile
+        fields = ['bio','image']
+        
+        widgets = {
+            'bio':forms.Textarea(attrs={
+                'rows':4,
+                'placeholder': 'Tell us about  yourself',
+                'class':'form-control'
+            })
+        }
+        
+        
+        labels = {
+            'bio':'Your Bio'
+            }
+        
+    
         
 # class TourForm(forms.ModelForm):
 #     class Meta:

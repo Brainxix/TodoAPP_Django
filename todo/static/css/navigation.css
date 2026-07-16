@@ -1,0 +1,319 @@
+/* ==========================================================
+   NAVIGATION.CSS
+   Header, Navigation & Footer
+========================================================== */
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        #1e40af
+    );
+
+    box-shadow:var(--shadow-md);
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar{
+
+    width:min(92%,1200px);
+
+    margin:auto;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:18px 0;
+
+}
+
+
+/* =========================
+   LOGO
+========================= */
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:.7rem;
+
+    color:white;
+
+    font-size:1.4rem;
+
+    font-weight:800;
+
+    letter-spacing:.5px;
+
+}
+
+.logo span:first-child{
+
+    font-size:1.8rem;
+
+}
+
+
+/* =========================
+   NAVIGATION LINKS
+========================= */
+
+.nav-links{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:1.5rem;
+
+}
+
+.nav-links a{
+
+    color:white;
+
+    font-weight:600;
+
+    position:relative;
+
+    transition:.3s;
+
+}
+
+.nav-links a::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    bottom:-6px;
+
+    width:0;
+
+    height:2px;
+
+    background:white;
+
+    transition:.3s;
+
+}
+
+.nav-links a:hover::after{
+
+    width:100%;
+
+}
+
+.nav-links a:hover{
+
+    opacity:.95;
+
+}
+
+
+/* =========================
+   USER MENU
+========================= */
+
+.user-menu{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:1rem;
+
+}
+
+
+/* =========================
+   USER AVATAR
+========================= */
+
+.user-avatar{
+
+    width:42px;
+
+    height:42px;
+
+    border-radius:50%;
+
+    background:white;
+
+    color:var(--primary);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-weight:700;
+
+    font-size:1rem;
+
+}
+
+
+/* =========================
+   USERNAME
+========================= */
+
+.username{
+
+    color:white;
+
+    font-weight:600;
+
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.nav-btn{
+
+    padding:10px 18px;
+
+    border-radius:10px;
+
+    background:white;
+
+    color:var(--primary);
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.nav-btn:hover{
+
+    transform:translateY(-2px);
+
+    background:#f8fafc;
+
+}
+
+
+/* =========================
+   LOGOUT BUTTON
+========================= */
+
+.logout-btn{
+
+    background:#ef4444;
+
+    color:white;
+
+    border:none;
+
+    padding:10px 18px;
+
+    border-radius:10px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.logout-btn:hover{
+
+    background:#dc2626;
+
+    transform:translateY(-2px);
+
+}
+
+
+/* =========================
+   AUTH LINKS
+========================= */
+
+.auth-links{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:1rem;
+
+}
+
+.auth-links a{
+
+    color:white;
+
+    font-weight:600;
+
+}
+
+
+/* =========================
+   MOBILE MENU BUTTON
+========================= */
+
+.menu-btn{
+
+    display:none;
+
+    background:none;
+
+    color:white;
+
+    font-size:1.6rem;
+
+    border:none;
+
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer{
+
+    margin-top:4rem;
+
+    background:#0f172a;
+
+    color:white;
+
+    padding:2rem 0;
+
+    text-align:center;
+
+}
+
+.footer p{
+
+    color:#cbd5e1;
+
+    font-size:.95rem;
+
+}

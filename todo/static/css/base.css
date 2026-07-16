@@ -1,0 +1,361 @@
+/* ==========================================================
+   BASE.CSS
+   Global Styles, Variables, Reset & Typography
+   ========================================================== */
+
+/* =========================
+   GOOGLE FONT
+========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+
+/* =========================
+   CSS VARIABLES
+========================= */
+
+:root{
+
+    /* Primary */
+    --primary:#2563eb;
+    --primary-dark:#1d4ed8;
+    --primary-light:#dbeafe;
+
+    /* Success */
+    --success:#16a34a;
+    --success-light:#dcfce7;
+
+    /* Danger */
+    --danger:#dc2626;
+    --danger-light:#fee2e2;
+
+    /* Warning */
+    --warning:#f59e0b;
+    --warning-light:#fef3c7;
+
+    /* Neutrals */
+    --white:#ffffff;
+    --background:#f8fafc;
+    --surface:#ffffff;
+
+    --text:#0f172a;
+    --text-light:#64748b;
+    --border:#e2e8f0;
+
+    /* Shadows */
+    --shadow-sm:0 2px 8px rgba(15,23,42,.05);
+    --shadow-md:0 10px 30px rgba(15,23,42,.08);
+    --shadow-lg:0 20px 45px rgba(15,23,42,.12);
+
+    /* Radius */
+    --radius-sm:8px;
+    --radius:14px;
+    --radius-lg:22px;
+
+    /* Animation */
+    --transition:.3s ease;
+
+    /* Layout */
+    --container:1200px;
+}
+
+
+/* =========================
+   RESET
+========================= */
+
+*,
+*::before,
+*::after{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+
+body{
+
+    font-family:"Inter",sans-serif;
+
+    background:var(--background);
+
+    color:var(--text);
+
+    line-height:1.7;
+
+    min-height:100vh;
+
+    -webkit-font-smoothing:antialiased;
+
+}
+
+
+/* =========================
+   IMAGES
+========================= */
+
+img{
+
+    max-width:100%;
+
+    display:block;
+
+}
+
+
+/* =========================
+   LINKS
+========================= */
+
+a{
+
+    text-decoration:none;
+
+    color:inherit;
+
+    transition:var(--transition);
+
+}
+
+
+/* =========================
+   LISTS
+========================= */
+
+ul{
+
+    list-style:none;
+
+}
+
+
+/* =========================
+   BUTTON RESET
+========================= */
+
+button{
+
+    font:inherit;
+
+    cursor:pointer;
+
+    border:none;
+
+    outline:none;
+
+    transition:var(--transition);
+
+}
+
+
+/* =========================
+   INPUTS
+========================= */
+
+input,
+textarea,
+select{
+
+    font:inherit;
+
+}
+
+
+textarea{
+
+    resize:vertical;
+
+}
+
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container{
+
+    width:min(92%,var(--container));
+
+    margin-inline:auto;
+
+}
+
+
+/* =========================
+   APP LAYOUT
+========================= */
+
+.app{
+
+    min-height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+
+.main-content{
+
+    width:min(92%,1100px);
+
+    margin:50px auto;
+
+    flex:1;
+
+}
+
+
+/* =========================
+   HEADINGS
+========================= */
+
+h1,
+h2,
+h3,
+h4{
+
+    color:var(--text);
+
+    font-weight:700;
+
+    line-height:1.2;
+
+}
+
+
+h1{
+
+    font-size:clamp(2rem,4vw,3rem);
+
+}
+
+
+h2{
+
+    font-size:2rem;
+
+}
+
+
+h3{
+
+    font-size:1.35rem;
+
+}
+
+
+p{
+
+    color:var(--text-light);
+
+}
+
+
+/* =========================
+   UTILITIES
+========================= */
+
+.text-center{
+
+    text-align:center;
+
+}
+
+.mt-1{margin-top:.5rem;}
+.mt-2{margin-top:1rem;}
+.mt-3{margin-top:1.5rem;}
+.mt-4{margin-top:2rem;}
+
+.mb-1{margin-bottom:.5rem;}
+.mb-2{margin-bottom:1rem;}
+.mb-3{margin-bottom:1.5rem;}
+.mb-4{margin-bottom:2rem;}
+
+
+/* =========================
+   CARD
+========================= */
+
+.card{
+
+    background:var(--surface);
+
+    border-radius:var(--radius-lg);
+
+    box-shadow:var(--shadow-md);
+
+}
+
+
+/* =========================
+   SECTION
+========================= */
+
+.section{
+
+    padding:3rem 0;
+
+}
+
+
+/* =========================
+   SELECTION
+========================= */
+
+::selection{
+
+    background:var(--primary);
+
+    color:white;
+
+}
+
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#eef2ff;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:var(--primary);
+
+    border-radius:100px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:var(--primary-dark);
+
+}
+
+
+.task-title{
+    font-size:1.3rem;
+    font-weight:600;
+    color:var(--text);
+    margin-bottom:1rem;
+}

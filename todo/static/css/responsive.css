@@ -1,0 +1,383 @@
+/* ==========================================================
+   RESPONSIVE.CSS
+   Mobile • Tablet • Desktop
+========================================================== */
+
+
+/* =========================
+   LARGE TABLETS
+========================= */
+
+@media (max-width: 1024px){
+
+    .container,
+    .main-content{
+
+        width:95%;
+
+    }
+
+    .dashboard-header{
+
+        gap:1.5rem;
+
+    }
+
+}
+
+
+/* =========================
+   TABLETS
+========================= */
+
+@media (max-width:768px){
+
+    /* ---------- Navbar ---------- */
+
+    .navbar{
+
+        flex-direction:column;
+
+        gap:1.5rem;
+
+        padding:1.2rem 0;
+
+    }
+
+    .nav-links{
+
+        flex-wrap:wrap;
+
+        justify-content:center;
+
+        gap:1rem;
+
+    }
+
+    .user-menu{
+
+        flex-direction:column;
+
+        gap:.8rem;
+
+    }
+
+
+    /* ---------- Dashboard ---------- */
+
+    .dashboard-header{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+    }
+
+    .stats-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .task-card{
+
+        flex-direction:column;
+
+        gap:1.5rem;
+
+    }
+
+    .actions{
+
+        width:100%;
+
+        flex-direction:row;
+
+    }
+
+    .actions a{
+
+        flex:1;
+
+    }
+
+
+    /* ---------- Profile ---------- */
+
+    .profile-header{
+
+        padding:2rem 1rem;
+
+    }
+
+    .profile-avatar{
+
+        width:90px;
+        height:90px;
+
+        font-size:2rem;
+
+    }
+
+    .profile-name{
+
+        font-size:1.5rem;
+
+    }
+
+    .profile-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .profile-actions{
+
+        flex-direction:column;
+
+    }
+
+    .profile-btn{
+
+        width:100%;
+
+    }
+
+
+    /* ---------- Forms ---------- */
+
+    .form-card,
+    .auth-card,
+    .delete-card{
+
+        padding:2rem;
+
+    }
+
+    .form-actions{
+
+        flex-direction:column;
+
+    }
+
+    .form-actions>*{
+
+        width:100%;
+
+    }
+
+}
+
+
+/* =========================
+   MOBILE PHONES
+========================= */
+
+@media (max-width:576px){
+
+    body{
+
+        font-size:15px;
+
+    }
+
+    .main-content{
+
+        margin:2rem auto;
+
+    }
+
+    h1{
+
+        font-size:2rem;
+
+    }
+
+    h2{
+
+        font-size:1.5rem;
+
+    }
+
+
+    /* ---------- Navbar ---------- */
+
+    .logo{
+
+        font-size:1.2rem;
+
+    }
+
+    .logo span:first-child{
+
+        font-size:1.5rem;
+
+    }
+
+    .nav-links{
+
+        flex-direction:column;
+
+        width:100%;
+
+    }
+
+    .nav-links a{
+
+        width:100%;
+
+        text-align:center;
+
+        padding:.8rem;
+
+        border-radius:10px;
+
+    }
+
+    .nav-links a:hover{
+
+        background:rgba(255,255,255,.12);
+
+    }
+
+
+    /* ---------- Statistics ---------- */
+
+    .stat-card{
+
+        padding:1.2rem;
+
+    }
+
+    .stat-icon{
+
+        width:55px;
+        height:55px;
+
+        font-size:1.3rem;
+
+    }
+
+    .stat-info h2{
+
+        font-size:1.6rem;
+
+    }
+
+
+    /* ---------- Task Cards ---------- */
+
+    .task-card{
+
+        padding:1.2rem;
+
+    }
+
+    .task-content h3{
+
+        font-size:1.1rem;
+
+    }
+
+    .task-meta{
+
+        flex-direction:column;
+
+        gap:.5rem;
+
+    }
+
+    .actions{
+
+        flex-direction:column;
+
+    }
+
+
+    /* ---------- Buttons ---------- */
+
+    .btn,
+    .edit-btn,
+    .delete-btn,
+    .cancel-btn,
+    .profile-btn,
+    .auth-btn{
+
+        width:100%;
+
+    }
+
+
+    /* ---------- Floating Button ---------- */
+
+    .floating-btn{
+
+        width:55px;
+        height:55px;
+
+        bottom:20px;
+        right:20px;
+
+        font-size:1.3rem;
+
+    }
+
+
+    /* ---------- Forms ---------- */
+
+    input,
+    textarea,
+    select{
+
+        padding:12px;
+
+    }
+
+    textarea{
+
+        min-height:130px;
+
+    }
+
+
+    /* ---------- Footer ---------- */
+
+    .footer{
+
+        padding:1.5rem;
+
+        font-size:.9rem;
+
+    }
+
+}
+
+
+/* =========================
+   EXTRA SMALL DEVICES
+========================= */
+
+@media (max-width:360px){
+
+    .profile-avatar{
+
+        width:75px;
+        height:75px;
+
+        font-size:1.5rem;
+
+    }
+
+    .profile-name{
+
+        font-size:1.3rem;
+
+    }
+
+    .stat-info h2{
+
+        font-size:1.4rem;
+
+    }
+
+}
